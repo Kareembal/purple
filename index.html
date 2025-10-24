@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Purple Messenger</title>
+    <title>Messenger</title>
     <style>
         * {
             margin: 0;
@@ -12,67 +12,37 @@
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0a0a0a;
             height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
+            overflow: hidden;
         }
 
         .app-container {
             width: 100%;
-            max-width: 1200px;
-            height: 90vh;
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            height: 100vh;
+            background: #1a1a1a;
             display: flex;
-            overflow: hidden;
         }
 
         .sidebar {
-            width: 320px;
-            background: #f8f9fa;
-            border-right: 1px solid #e0e0e0;
+            width: 340px;
+            background: #0f0f0f;
+            border-right: 1px solid #2a2a2a;
             display: flex;
             flex-direction: column;
         }
 
         .sidebar-header {
-            padding: 20px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
+            padding: 24px 20px;
+            border-bottom: 1px solid #2a2a2a;
         }
 
-        .sidebar-header h2 {
-            font-size: 24px;
-            margin-bottom: 5px;
-        }
-
-        .sidebar-header p {
-            font-size: 14px;
-            opacity: 0.9;
-        }
-
-        .search-box {
-            padding: 15px;
-            background: white;
-            border-bottom: 1px solid #e0e0e0;
-        }
-
-        .search-box input {
-            width: 100%;
-            padding: 10px 15px;
-            border: 1px solid #ddd;
-            border-radius: 25px;
-            outline: none;
-            font-size: 14px;
-        }
-
-        .search-box input:focus {
-            border-color: #764ba2;
+        .sidebar-header h1 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #fff;
+            letter-spacing: -0.3px;
         }
 
         .contacts-list {
@@ -80,36 +50,49 @@
             overflow-y: auto;
         }
 
+        .contacts-list::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .contacts-list::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .contacts-list::-webkit-scrollbar-thumb {
+            background: #2a2a2a;
+            border-radius: 3px;
+        }
+
         .contact-item {
-            padding: 15px 20px;
+            padding: 16px 20px;
             display: flex;
             align-items: center;
             cursor: pointer;
-            transition: background 0.2s;
-            border-bottom: 1px solid #f0f0f0;
+            transition: background 0.15s;
+            border-bottom: 1px solid #1f1f1f;
         }
 
         .contact-item:hover {
-            background: #f0f0f0;
+            background: #1f1f1f;
         }
 
         .contact-item.active {
-            background: #e8e3f3;
-            border-left: 4px solid #764ba2;
+            background: #1f1f1f;
+            border-left: 2px solid #7c3aed;
         }
 
         .contact-avatar {
-            width: 50px;
-            height: 50px;
+            width: 44px;
+            height: 44px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #7c3aed;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: white;
-            font-weight: bold;
-            font-size: 18px;
-            margin-right: 15px;
+            color: #fff;
+            font-weight: 500;
+            font-size: 15px;
+            margin-right: 12px;
             flex-shrink: 0;
         }
 
@@ -118,46 +101,43 @@
             min-width: 0;
         }
 
+        .contact-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 4px;
+        }
+
         .contact-name {
-            font-weight: 600;
-            font-size: 16px;
-            margin-bottom: 3px;
+            font-weight: 500;
+            font-size: 15px;
+            color: #fff;
+        }
+
+        .contact-time {
+            font-size: 12px;
+            color: #666;
         }
 
         .contact-last-message {
-            font-size: 13px;
-            color: #666;
+            font-size: 14px;
+            color: #888;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-        }
-
-        .contact-status {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            flex-shrink: 0;
-        }
-
-        .contact-status.online {
-            background: #4caf50;
-        }
-
-        .contact-status.offline {
-            background: #999;
         }
 
         .chat-area {
             flex: 1;
             display: flex;
             flex-direction: column;
-            background: #fafafa;
+            background: #141414;
         }
 
         .chat-header {
-            padding: 20px;
-            background: white;
-            border-bottom: 1px solid #e0e0e0;
+            padding: 20px 24px;
+            background: #0f0f0f;
+            border-bottom: 1px solid #2a2a2a;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -169,49 +149,47 @@
         }
 
         .chat-header-avatar {
-            width: 45px;
-            height: 45px;
+            width: 40px;
+            height: 40px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #7c3aed;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: white;
-            font-weight: bold;
-            margin-right: 15px;
+            color: #fff;
+            font-weight: 500;
+            font-size: 14px;
+            margin-right: 12px;
         }
 
         .chat-header-name {
-            font-weight: 600;
-            font-size: 18px;
-        }
-
-        .chat-header-status {
-            font-size: 13px;
-            color: #666;
+            font-weight: 500;
+            font-size: 16px;
+            color: #fff;
         }
 
         .messages-container {
             flex: 1;
             overflow-y: auto;
-            padding: 20px;
+            padding: 24px;
+        }
+
+        .messages-container::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .messages-container::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .messages-container::-webkit-scrollbar-thumb {
+            background: #2a2a2a;
+            border-radius: 3px;
         }
 
         .message {
             display: flex;
-            margin-bottom: 15px;
-            animation: fadeIn 0.3s;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            margin-bottom: 16px;
         }
 
         .message.sent {
@@ -219,128 +197,114 @@
         }
 
         .message-bubble {
-            max-width: 60%;
-            padding: 12px 16px;
-            border-radius: 18px;
-            word-wrap: break-word;
+            max-width: 65%;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 15px;
+            line-height: 1.4;
         }
 
         .message.received .message-bubble {
-            background: white;
-            color: #333;
-            border-bottom-left-radius: 4px;
+            background: #262626;
+            color: #fff;
         }
 
         .message.sent .message-bubble {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border-bottom-right-radius: 4px;
+            background: #7c3aed;
+            color: #fff;
         }
 
         .message-time {
             font-size: 11px;
-            margin-top: 5px;
-            opacity: 0.7;
-        }
-
-        .message.received .message-time {
-            text-align: left;
-        }
-
-        .message.sent .message-time {
-            text-align: right;
+            margin-top: 4px;
+            color: #666;
         }
 
         .chat-input {
-            padding: 20px;
-            background: white;
-            border-top: 1px solid #e0e0e0;
+            padding: 20px 24px;
+            background: #0f0f0f;
+            border-top: 1px solid #2a2a2a;
         }
 
         .input-form {
             display: flex;
-            gap: 10px;
+            gap: 12px;
+            align-items: center;
         }
 
         .input-form input {
             flex: 1;
-            padding: 12px 20px;
-            border: 1px solid #ddd;
-            border-radius: 25px;
+            padding: 12px 16px;
+            border: 1px solid #2a2a2a;
+            border-radius: 8px;
             outline: none;
             font-size: 15px;
+            background: #1a1a1a;
+            color: #fff;
+            transition: border-color 0.15s;
         }
 
         .input-form input:focus {
-            border-color: #764ba2;
+            border-color: #7c3aed;
+        }
+
+        .input-form input::placeholder {
+            color: #666;
         }
 
         .send-button {
-            width: 50px;
-            height: 50px;
+            width: 44px;
+            height: 44px;
             border: none;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
+            border-radius: 8px;
+            background: #7c3aed;
+            color: #fff;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: transform 0.2s;
+            transition: background 0.15s;
+            flex-shrink: 0;
         }
 
         .send-button:hover {
-            transform: scale(1.05);
+            background: #6d28d9;
         }
 
         .send-button:active {
-            transform: scale(0.95);
+            background: #5b21b6;
         }
 
         .footer {
-            padding: 10px 20px;
+            padding: 12px 20px;
             text-align: center;
-            font-size: 13px;
+            font-size: 12px;
             color: #666;
-            background: #f8f9fa;
-            border-top: 1px solid #e0e0e0;
+            background: #0a0a0a;
+            border-top: 1px solid #1f1f1f;
         }
 
         .footer a {
-            color: #764ba2;
+            color: #7c3aed;
             text-decoration: none;
-            font-weight: 600;
         }
 
         .footer a:hover {
-            text-decoration: underline;
+            color: #8b5cf6;
         }
 
         @media (max-width: 768px) {
             .sidebar {
-                width: 100%;
                 display: none;
-            }
-
-            .sidebar.show {
-                display: flex;
-            }
-
-            .app-container {
-                height: 95vh;
             }
         }
     </style>
 </head>
 <body>
     <div class="app-container">
-        <div class="sidebar" id="sidebar">
+        <div class="sidebar">
             <div class="sidebar-header">
-                <h2>Messages</h2>
-                <p>Stay connected</p>
-            </div>
-            <div class="search-box">
-                <input type="text" placeholder="Search contacts..." id="searchInput">
+                <h1>Messages</h1>
             </div>
             <div class="contacts-list" id="contactsList"></div>
             <div class="footer">
@@ -352,10 +316,7 @@
             <div class="chat-header">
                 <div class="chat-header-info">
                     <div class="chat-header-avatar" id="chatAvatar"></div>
-                    <div>
-                        <div class="chat-header-name" id="chatName"></div>
-                        <div class="chat-header-status" id="chatStatus"></div>
-                    </div>
+                    <div class="chat-header-name" id="chatName"></div>
                 </div>
             </div>
 
@@ -363,9 +324,9 @@
 
             <div class="chat-input">
                 <form class="input-form" id="messageForm">
-                    <input type="text" placeholder="Type a message..." id="messageInput" autocomplete="off">
+                    <input type="text" placeholder="Message" id="messageInput" autocomplete="off">
                     <button type="submit" class="send-button">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <line x1="22" y1="2" x2="11" y2="13"></line>
                             <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
                         </svg>
@@ -377,17 +338,16 @@
 
     <script>
         const contacts = [
-            { id: 1, name: 'Alice Johnson', status: 'online', lastMessage: 'Hey! How are you doing today?' },
-            { id: 2, name: 'Bob Smith', status: 'offline', lastMessage: 'See you tomorrow at the meeting!' },
-            { id: 3, name: 'Carol Williams', status: 'online', lastMessage: 'Thanks for your help earlier!' },
-            { id: 4, name: 'David Brown', status: 'online', lastMessage: 'Did you see the new update?' },
-            { id: 5, name: 'Emma Davis', status: 'offline', lastMessage: 'Let me know when you are free' }
+            { id: 1, name: 'Sarah Chen', lastMessage: 'Sounds good', time: '2m' },
+            { id: 2, name: 'Michael Torres', lastMessage: 'Thanks', time: '15m' },
+            { id: 3, name: 'Emily Parker', lastMessage: 'See you then', time: '1h' },
+            { id: 4, name: 'James Wilson', lastMessage: 'Got it', time: '3h' },
+            { id: 5, name: 'Lisa Anderson', lastMessage: 'Perfect', time: '5h' }
         ];
 
         let currentContact = contacts[0];
         let messages = {};
 
-        // Initialize messages for each contact
         contacts.forEach(contact => {
             messages[contact.id] = [
                 {
@@ -399,7 +359,7 @@
         });
 
         function getInitials(name) {
-            return name.split(' ').map(n => n[0]).join('').toUpperCase();
+            return name.split(' ').map(n => n[0]).join('');
         }
 
         function formatTime(date) {
@@ -412,10 +372,12 @@
                 <div class="contact-item ${contact.id === currentContact.id ? 'active' : ''}" data-id="${contact.id}">
                     <div class="contact-avatar">${getInitials(contact.name)}</div>
                     <div class="contact-info">
-                        <div class="contact-name">${contact.name}</div>
+                        <div class="contact-header">
+                            <div class="contact-name">${contact.name}</div>
+                            <div class="contact-time">${contact.time}</div>
+                        </div>
                         <div class="contact-last-message">${contact.lastMessage}</div>
                     </div>
-                    <div class="contact-status ${contact.status}"></div>
                 </div>
             `).join('');
 
@@ -433,7 +395,6 @@
         function updateChatHeader() {
             document.getElementById('chatAvatar').textContent = getInitials(currentContact.name);
             document.getElementById('chatName').textContent = currentContact.name;
-            document.getElementById('chatStatus').textContent = currentContact.status === 'online' ? 'Active now' : 'Offline';
         }
 
         function renderMessages() {
@@ -467,15 +428,14 @@
             messages[currentContact.id].push(newMessage);
             renderMessages();
 
-            // Simulate response
             setTimeout(() => {
                 const responses = [
-                    "That sounds great!",
-                    "I totally agree with you.",
-                    "Let me think about that...",
-                    "Thanks for letting me know!",
-                    "Absolutely! 😊",
-                    "I'll get back to you on that."
+                    "Got it",
+                    "Sure thing",
+                    "Sounds good",
+                    "Thanks",
+                    "Perfect",
+                    "Okay"
                 ];
                 
                 const responseMessage = {
@@ -486,7 +446,7 @@
                 
                 messages[currentContact.id].push(responseMessage);
                 renderMessages();
-            }, 1000 + Math.random() * 2000);
+            }, 800);
         }
 
         document.getElementById('messageForm').addEventListener('submit', (e) => {
@@ -496,15 +456,6 @@
             input.value = '';
         });
 
-        document.getElementById('searchInput').addEventListener('input', (e) => {
-            const searchTerm = e.target.value.toLowerCase();
-            document.querySelectorAll('.contact-item').forEach(item => {
-                const name = item.querySelector('.contact-name').textContent.toLowerCase();
-                item.style.display = name.includes(searchTerm) ? 'flex' : 'none';
-            });
-        });
-
-        // Initialize
         renderContacts();
         renderMessages();
         updateChatHeader();
